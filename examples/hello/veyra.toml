@@ -1,0 +1,31 @@
+[package]
+id = "org.example.Hello"
+name = "Hello"
+version = "1.0.0"
+description = "A minimal Veyra application built with veyra-builder"
+architecture = ["x86_64", "aarch64"]
+kind = "portable"
+
+[runtime]
+id = "org.veyra.Platform"
+version = "1.0"
+mode = "shared"
+
+[execution]
+default = "sandbox"
+supported = ["sandbox", "portable"]
+
+[entrypoint]
+command = "bin/hello"
+
+[permissions]
+network = { internet = "deny", local_network = "deny" }
+display = { wayland = "ask", x11 = "ask" }
+devices = { camera = "deny", usb = "deny", gpu = "deny" }
+
+[metadata]
+license = "Apache-2.0"
+categories = ["Utility"]
+
+[build]
+include = ["bin/**"]
