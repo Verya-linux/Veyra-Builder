@@ -13,13 +13,5 @@ path = "src/main.rs"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-toml = "1"
-walkdir = "2"
 veyra-core = { git = "https://github.com/Verya-linux/Veyra", branch = "main" }
-veyra-manifest = { git = "https://github.com/Verya-linux/Veyra", branch = "main" }
-veyra-package = { git = "https://github.com/Verya-linux/Veyra", branch = "main" }
-
-[dev-dependencies]
-tempfile = "3"
+veyra-sdk = { git = "https://github.com/Verya-linux/Veyra", branch = "main" }

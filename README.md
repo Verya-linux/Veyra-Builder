@@ -43,6 +43,9 @@ veyra-builder build ./my-app --output my-app.vapp
 # Build an installable package
 veyra-builder build ./my-app --kind installable --output my-app.vapply
 
+# Generate a signing key pair
+veyra-builder keygen --key-file ./key.hex --public-file ./key.pub.hex
+
 # Build and sign
 veyra-builder build ./my-app --kind installable --key-file ./key.hex --output my-app.vapply
 
@@ -129,6 +132,7 @@ exclude = ["*.md"]
 | `veyra-builder check [dir]` | Validate `veyra.toml` and the generated manifest |
 | `veyra-builder build [dir]` | Build a `.vapp` or `.vapply` package |
 | `veyra-builder inspect <package>` | Show package metadata and file list |
+| `veyra-builder keygen` | Generate a new Ed25519 signing key pair |
 
 ### `build` options
 
@@ -146,9 +150,19 @@ exclude = ["*.md"]
 
 ## Relationship to Veyra
 
-Veyra-Builder depends on the Veyra crates (`veyra-core`, `veyra-manifest`,
-`veyra-package`) and produces packages that conform to the
+Veyra-Builder is a thin CLI over the Veyra developer SDK (`veyra-sdk`), which
+builds on `veyra-core`, `veyra-manifest`, `veyra-package`, and `veyra-runtime`.
+It produces packages that conform to the
 [Veyra Package Format Specification](https://github.com/Verya-linux/Veyra/blob/main/docs/specification/package-format.md).
+
+The SDK can also be used directly from Rust:
+
+```rust
+use veyra_sdk::{build_project, BuildOptions};
+
+let built = build_project(std::path::Path::new("./my-app"), &BuildOptions::default())?;
+std::fs::write("my-app.vapp", &built.bytes)?;
+```
 
 ---
 
